@@ -1,0 +1,23 @@
+{
+  "seeds": [
+    "https://example.test/"
+  ],
+  "allowed_origins": [
+    "https://example.test"
+  ],
+  "resource_origins": [],
+  "frame_url_prefixes": [],
+  "excluded_prefixes": [
+    "https://example.test/datasets/"
+  ],
+  "max_pages": 300,
+  "max_depth": 5,
+  "max_seconds": 14400,
+  "page_seconds": 45,
+  "settle_seconds": 8,
+  "delay_ms": 2000,
+  "max_requests_per_page": 250,
+  "max_bytes_per_page": 52428800,
+  "expected": [],
+  "assertions": []
+}

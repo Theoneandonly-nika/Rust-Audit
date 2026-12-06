@@ -1,0 +1,48 @@
+{
+  "seeds": [
+    "https://example.test/",
+    "https://example.test/restricted/",
+    "https://example.test/dashboard/"
+  ],
+  "allowed_origins": [
+    "https://example.test"
+  ],
+  "resource_origins": [],
+  "frame_url_prefixes": [],
+  "excluded_prefixes": [],
+  "max_pages": 7,
+  "max_depth": 0,
+  "max_seconds": 600,
+  "page_seconds": 45,
+  "settle_seconds": 8,
+  "delay_ms": 2000,
+  "max_requests_per_page": 250,
+  "max_bytes_per_page": 52428800,
+  "expected": [
+    {
+      "url": "https://example.test/",
+      "status": 429,
+      "challenge": true
+    },
+    {
+      "url": "https://example.test/restricted/",
+      "status": 401
+    },
+    {
+      "url": "https://example.test/dashboard/",
+      "status": 200,
+      "allow_initial_document_429": true
+    }
+  ],
+  "assertions": [
+    {
+      "url": "https://example.test/dashboard/",
+      "min_images": 1,
+      "min_charts": 2,
+      "required_resources": [
+        "/assets/chart.js",
+        "/data/metrics.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+/target/
+/reports/
+/config/*.local.json
+/config/smoke.json
+/config/crawl.json
+/config/review.json
+*.log
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
