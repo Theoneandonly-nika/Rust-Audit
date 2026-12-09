@@ -79,6 +79,15 @@ def main():
             reports=list((root/name).glob('run-*/report.json'))
             assert reports,(name,result.stdout,result.stderr)
             report=json.loads(reports[0].read_text())
+            if any("Browser startup failure" in finding
+                   for page in report.get("pages", [])
+                   for finding in page.get("findings", [])):
+                # Synthetic loopback fixtures only; show bounded startup evidence.
+                for diagnostic in list(reports[0].parent.rglob("browser-stderr.log"))[:3]:
+                    with diagnostic.open("rb") as stream:
+                        stream.seek(0, 2)
+                        stream.seek(max(0, stream.tell() - 4096))
+                        print("[BROWSER STARTUP]", stream.read(4096).decode("utf-8", errors="replace"), flush=True)
             return result.returncode,report
         code,r=run('good',['/good/'],assertions=[{'url':'/good/','min_charts':1,'required_resources':['/good.js']}])
         assert r['summary']['failed']==0,(code,r)

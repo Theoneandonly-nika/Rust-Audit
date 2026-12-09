@@ -293,8 +293,8 @@ mod tests {
     #[test]
     fn shipped_configs_validate() {
         for s in [
-            include_str!("../config/smoke.json"),
-            include_str!("../config/crawl.json"),
+            include_str!("../config/smoke.example.json"),
+            include_str!("../config/crawl.example.json"),
         ] {
             serde_json::from_str::<Config>(s)
                 .unwrap()

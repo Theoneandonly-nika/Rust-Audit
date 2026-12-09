@@ -305,7 +305,7 @@ mod regression_tests {
     }
     #[test]
     fn embedded_frame_permissions_are_path_bounded() {
-        let mut c: Config = serde_json::from_str(include_str!("../config/smoke.json")).unwrap();
+        let mut c: Config = serde_json::from_str(include_str!("../config/smoke.example.json")).unwrap();
         c.frame_url_prefixes = vec!["https://www.google.com/maps/embed".into()];
         assert!(c.embedded_frame_allowed("https://www.google.com/maps/embed?pb=1"));
         assert!(!c.embedded_frame_allowed("https://www.google.com/maps/embed.evil"));
@@ -360,7 +360,7 @@ mod regression_tests {
     }
     #[test]
     fn dependencies_do_not_expand_crawl_scope() {
-        let mut c: Config = serde_json::from_str(include_str!("../config/smoke.json")).unwrap();
+        let mut c: Config = serde_json::from_str(include_str!("../config/smoke.example.json")).unwrap();
         c.resource_origins = vec!["https://cdn.example.test".into()];
         assert!(c.resource_allowed("https://cdn.example.test/lib.js", "Script"));
         assert!(c.resource_allowed("https://cdn.example.test/font.woff2", "Font"));
