@@ -1,4 +1,10 @@
-# ISIP Browser Audit
+![Rust Browser Audit](assets/banner.svg)
+
+![Rust: 1.88+](https://img.shields.io/badge/Rust-1.88%2B-ce7756?style=flat-square&logo=rust&logoColor=white) ![Browser: Chrome / Edge / Chromium](https://img.shields.io/badge/Browser-Chrome%20%2F%20Edge%20%2F%20Chromium-4479bd?style=flat-square&logo=googlechrome&logoColor=white) ![Protocol: CDP](https://img.shields.io/badge/Protocol-CDP-7c6cc4?style=flat-square)
+
+**[Quick start](#quick-start)** · **[Configuration](#configuration)** · **[Development](#development)** · **[Validation](docs/VALIDATION.md)**
+
+---
 
 A Rust command-line tool for finding first-visit website failures: challenged
 JavaScript and images, incorrect response types, console exceptions, and charts
